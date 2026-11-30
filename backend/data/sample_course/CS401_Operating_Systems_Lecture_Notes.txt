@@ -1,0 +1,39 @@
+Unit 1: Introduction to Operating Systems and Process Management
+
+Page 1: Operating System Fundamentals
+An Operating System (OS) is system software that manages computer hardware, software resources, and provides common services for computer programs. The core objectives of an operating system are resource allocation, hardware abstraction, program execution control, and providing a convenient user interface. Key types of operating systems include Batch Systems, Time-Sharing Systems, Distributed Systems, Real-Time Systems, and Embedded Systems. The kernel is the central, privileged core of the OS responsible for memory management, process scheduling, I/O management, and interrupt handling.
+
+Page 2: Process Management and Process States
+A process is defined as a program in execution. A process contains program code (text section), current activity represented by the program counter and processor registers, a process stack for temporary data (function parameters, return addresses, local variables), a data section containing global variables, and a heap for dynamic memory allocation. The primary process states are:
+1. New: The process is being created.
+2. Ready: The process is waiting to be assigned to a processor.
+3. Running: Instructions are being executed by the CPU.
+4. Waiting (Blocked): The process is waiting for some event to occur (such as I/O completion).
+5. Terminated: The process has finished execution.
+Process Control Block (PCB) is the data structure maintained by the OS for every process, containing Process ID (PID), process state, CPU registers, scheduling information, memory limits, and list of open files.
+
+Page 3: CPU Scheduling Algorithms
+CPU scheduling is the basis of multi-programmed operating systems. When the CPU becomes idle, the OS must select one of the processes in the ready queue to be executed. The main scheduling algorithms are:
+1. First-Come, First-Served (FCFS): Non-preemptive scheduling where the process requesting the CPU first is allocated the CPU first. It can suffer from the Convoy Effect.
+2. Shortest Job Next / Shortest Job First (SJF): Allocates CPU to the process with the smallest execution burst time. It is provably optimal in giving minimum average waiting time, but future CPU burst time cannot be predicted easily.
+3. Round Robin (RR): Designed for time-sharing systems. Each process is assigned a fixed time slice called a time quantum (typically 10 to 100 milliseconds). After the quantum expires, the process is preempted and put at the end of the ready queue.
+4. Priority Scheduling: Each process is assigned a priority number. Higher priority processes run first. A known issue is starvation of low priority processes, which is solved by Aging (gradually increasing the priority of waiting processes).
+
+Page 4: Inter-Process Communication and Synchronization
+Processes running concurrently in an operating system may be independent processes or cooperating processes. Cooperating processes require an Inter-Process Communication (IPC) mechanism to exchange data. The two fundamental IPC models are Shared Memory and Message Passing.
+A Critical Section is a piece of code that accesses shared resources (like shared memory or files) that must not be concurrently accessed by more than one process. Any valid solution to the critical section problem must satisfy three requirements:
+1. Mutual Exclusion: If process P is executing in its critical section, no other processes can execute in their critical sections.
+2. Progress: If no process is executing in its critical section and some processes wish to enter, only those processes not in their remainder section can participate in the decision of which will enter next.
+3. Bounded Waiting: There must be a bound or limit on the number of times that other processes are allowed to enter their critical sections after a process has made a request to enter.
+
+Page 5: Semaphores and Deadlocks
+A Semaphore is a synchronization tool introduced by Edsger Dijkstra. A semaphore S is an integer variable accessed only through two standard atomic operations: wait() (also called P) and signal() (also called V).
+- wait(S): decrements S. If S is negative or zero, the process waits.
+- signal(S): increments S.
+Binary semaphores take values 0 or 1 and act as mutex locks. Counting semaphores can range over an unrestricted integer domain to control access to a resource pool of multiple instances.
+A Deadlock is a situation where a set of processes are blocked because each process is holding a resource and waiting for another resource acquired by some other process.
+The four Coffman conditions necessary for a deadlock to arise are:
+1. Mutual Exclusion: At least one resource is held in a non-shareable mode.
+2. Hold and Wait: A process is holding at least one resource and waiting to acquire additional resources.
+3. No Preemption: Resources cannot be preempted; a resource can be released only voluntarily by the process holding it.
+4. Circular Wait: A closed chain of processes exists such that each process holds at least one resource needed by the next process in the chain.
